@@ -1,0 +1,19 @@
+{
+  "name": "nedumai-landing-v2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@fontsource/golos-text": "^5.1.0",
+    "@fontsource/onest": "^5.1.0",
+    "lighthouse": "^12.4.0",
+    "playwright": "^1.51.0",
+    "sharp": "^0.33.5",
+    "vite": "^6.2.0"
+  }
+}

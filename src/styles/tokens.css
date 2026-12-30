@@ -1,0 +1,192 @@
+/* Локальные шрифты: Onest (заголовки и интерфейс) + Golos Text (основной набор) */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/onest-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/onest-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/onest-cyrillic-500.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/onest-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/onest-cyrillic-600.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/onest-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/golos-text-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/golos-text-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/golos-text-cyrillic-500.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/golos-text-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Семейства шрифтов */
+  --font-display: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Шкала типографики (ровно 5 ролей на 1440 px) */
+  --fs-h1: 56px;
+  --fs-h2: 40px;
+  --fs-h3: 22px;
+  --fs-body: 18px;
+  --fs-caption: 14px;
+
+  /* Колоночная сетка 1440 px: 12 колонок, поля 120 px, межколонник 24 px */
+  --grid-cols: 12;
+  --grid-margin: 120px;
+  --grid-gutter: 24px;
+  --grid-max-width: 1200px;
+
+  /* Единая шкала отступов, кратная 8 px */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  /* Полушаг только для компактной кнопки в шапке */
+  --space-btn-compact-y: 12px;
+
+  /* Высота фиксированной шапки */
+  --header-h: 72px;
+
+  /* Палитра «Предрассветная тишина» */
+  --bg-night: #141A2E;
+  --bg-deep-night: #0D1120;
+  --bg-mist: #F3F1EC;
+  --bg-sand: #E7E1D6;
+  --bg-twilight: #DCE2EA;
+
+  /* Поверхности карточек (разделение тоном, без обводок) */
+  --surface-on-sand: #F4F0E8;
+  --surface-on-sand-active: #FAF8F3;
+  --surface-on-mist: #FAF8F4;
+  --surface-white: #FFFFFF;
+  --surface-on-twilight: #EEF2F7;
+  --surface-btn-secondary-light: #E4E0D7;
+  --surface-btn-secondary-dark: rgba(244, 241, 234, 0.12);
+
+  /* Текст и контраст >= 4.5:1 */
+  --text-on-dark: #F4F1EA;
+  --text-muted-dark: #A9AEC2;
+  --text-on-light: #1E2233;
+  --text-muted-card: #6B7085;
+  --text-muted-light: #52576B;
+
+  /* Рассветные акценты и свет */
+  --accent-dawn: #E8B27D;
+  --accent-dawn-hover: #EFC090;
+  --glow-rose: #E7C3C0;
+  --glow-blue: #9FB4D8;
+
+  /* Скругления и мягкие тени */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-soft-light: 0 20px 48px rgba(30, 34, 51, 0.06), 0 4px 12px rgba(30, 34, 51, 0.03);
+  --shadow-elevated-light: 0 24px 64px rgba(30, 34, 51, 0.09), 0 6px 16px rgba(30, 34, 51, 0.04);
+  --shadow-device-dark: 0 32px 80px rgba(5, 8, 18, 0.55), 0 8px 24px rgba(5, 8, 18, 0.35);
+  --shadow-device-light: 0 28px 72px rgba(30, 34, 51, 0.13), 0 8px 20px rgba(30, 34, 51, 0.06);
+
+  /* Плавность движения */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Планшет 768 px: 8 колонок, поля 32 px, межколонник 16 px */
+@media (max-width: 1024px) {
+  :root {
+    --fs-h1: 44px;
+    --fs-h2: 32px;
+    --fs-h3: 20px;
+    --fs-body: 17px;
+    --fs-caption: 14px;
+
+    --grid-cols: 8;
+    --grid-margin: 32px;
+    --grid-gutter: 16px;
+    --grid-max-width: 100%;
+  }
+}
+
+/* Мобильный 390 px: 4 колонки, поля 16 px, межколонник 16 px */
+@media (max-width: 639px) {
+  :root {
+    --fs-h1: 34px;
+    --fs-h2: 26px;
+    --fs-h3: 18px;
+    --fs-body: 16px;
+    --fs-caption: 14px;
+
+    --grid-cols: 4;
+    --grid-margin: 16px;
+    --grid-gutter: 16px;
+    --header-h: 64px;
+  }
+}
