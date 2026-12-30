@@ -1,0 +1,677 @@
+/* ==========================================================================
+   2.10. Изолированная дизайн-система мини-приложения «Недумай» [data-app-mockup]
+   Тёплый бумажно-молочный фон #F6F4EF, карточки #FCFCFA, текст #303A35,
+   вторичный #717771, шалфейный акцент #657D70, подложка #E4EBE4.
+   Тёмный таймер: #0E1A16 -> #1E352C -> #2E4D40.
+   ========================================================================== */
+
+[data-app-mockup] {
+  --app-bg: #F6F4EF;
+  --app-card: #FCFCFA;
+  --app-ink: #303A35;
+  --app-muted: #5F6660;
+  --app-sage: #4E6558;
+  --app-sage-fill: #657D70;
+  --app-sage-soft: #E4EBE4;
+
+  font-family: var(--font-display);
+  user-select: none;
+}
+
+.app-phone {
+  width: 288px;
+  min-height: 544px;
+  border-radius: 38px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-phone--light {
+  background-color: var(--app-bg);
+  color: var(--app-ink);
+  box-shadow: var(--shadow-device-light);
+}
+
+.hero-section .app-phone--light {
+  box-shadow: var(--shadow-device-dark);
+}
+
+.app-phone--timer {
+  background: linear-gradient(165deg, #0E1A16 0%, #1E352C 54%, #2E4D40 100%);
+  color: #F4F7F4;
+  box-shadow: var(--shadow-device-dark);
+}
+
+.practice-section .app-phone--timer {
+  box-shadow: 0 28px 68px rgba(14, 26, 22, 0.28), 0 8px 20px rgba(14, 26, 22, 0.14);
+}
+
+.app-phone--timer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(58% 46% at 50% 48%, rgba(125, 179, 154, 0.22) 0%, rgba(14, 26, 22, 0) 74%);
+}
+
+/* Верхний системный бар + шапка мини-приложения */
+.app-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.app-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-phone--timer .app-statusbar,
+.app-phone--timer .app-navbar {
+  color: rgba(244, 247, 244, 0.86);
+}
+
+/* Контент экрана «День 1» */
+.app-day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.app-day-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--app-sage);
+  background-color: var(--app-sage-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.app-screen-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--app-ink);
+}
+
+.app-screen-sub {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--app-muted);
+}
+
+.app-guide-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--app-card);
+  color: var(--app-sage);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(48, 58, 53, 0.05);
+}
+
+/* Круглый циферблат из матового белого стекла с шалфейной дугой 1/4 круга */
+.app-dial-wrap {
+  display: flex;
+  justify-content: center;
+  margin-block: 6px;
+}
+
+.app-dial {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgba(252, 252, 250, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(48, 58, 53, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.app-dial-num {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--app-ink);
+}
+
+.app-dial-unit {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--app-muted);
+  margin-top: 2px;
+}
+
+.app-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--app-card);
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: var(--app-sage-fill);
+  position: relative;
+}
+
+.app-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+}
+
+.app-chips-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.app-chip {
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background-color: var(--app-card);
+  color: var(--app-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.app-chip--active {
+  background-color: var(--app-sage-soft);
+  color: var(--app-sage);
+  font-weight: 600;
+}
+
+.app-primary-btn {
+  width: 100%;
+  text-align: center;
+  background-color: var(--app-sage);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 11px 16px;
+  border-radius: 14px;
+}
+
+/* Нижняя плавающая панель из 4 вкладок */
+.app-tabbar {
+  margin-top: 8px;
+  background-color: rgba(252, 252, 250, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  box-shadow: 0 6px 18px rgba(48, 58, 53, 0.06);
+}
+
+.app-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--app-muted);
+}
+
+.app-tab--active {
+  color: var(--app-sage);
+  font-weight: 600;
+}
+
+.app-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Экран 2: Активный таймер 07:32 */
+.app-timer-header-meta {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.app-timer-day {
+  font-size: 11px;
+  color: rgba(228, 235, 228, 0.72);
+}
+
+.app-timer-task {
+  font-size: 16px;
+  font-weight: 500;
+  color: #F4F7F4;
+}
+
+.app-timer-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-block: 36px;
+}
+
+.app-timer-ring {
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(101, 125, 112, 0.24) 0%, rgba(14, 26, 22, 0.08) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.app-timer-digits {
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #F6FAF7;
+}
+
+.app-timer-goal {
+  font-size: 12px;
+  color: rgba(228, 235, 228, 0.74);
+}
+
+.app-timer-bottom {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 8px;
+}
+
+.app-timer-stop {
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background-color: rgba(244, 247, 244, 0.12);
+  color: rgba(244, 247, 244, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Экран 3: Отчёт о практике */
+.app-report-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: 8px;
+  flex: 1;
+}
+
+.app-card {
+  background-color: var(--app-card);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(48, 58, 53, 0.03);
+}
+
+.app-report-summary {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.app-report-mins {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.app-report-mins-num {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.app-report-mins-unit {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.app-report-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  background-color: var(--app-sage-soft);
+  color: var(--app-sage);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.app-report-dayline {
+  width: 100%;
+  font-size: 11.5px;
+  color: var(--app-muted);
+}
+
+.app-card-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.app-timelapse-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-timelapse-img {
+  width: 36px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.app-timelapse-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.app-timelapse-status {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--app-ink);
+}
+
+.app-timelapse-meta {
+  font-size: 10.5px;
+  color: var(--app-muted);
+}
+
+.app-timelapse-replace {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--app-sage);
+  margin-top: 2px;
+}
+
+.app-textarea-mock {
+  background-color: var(--app-bg);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--app-ink);
+}
+
+/* Экран 4: Статистика + открытая карточка разбора ведущего */
+.app-step4-duo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.app-stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: 6px;
+  flex: 1;
+}
+
+.app-stats-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.app-streak-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.app-streak-num {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--app-sage);
+}
+
+.app-streak-sub {
+  font-size: 10.5px;
+  color: var(--app-muted);
+}
+
+.app-days-dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.app-day-dot {
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--app-bg);
+  color: var(--app-muted);
+  font-size: 10px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-day-dot--done {
+  background-color: var(--app-sage);
+  color: #FCFCFA;
+}
+
+.app-bars-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.app-bars-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 36px;
+  padding-top: 4px;
+}
+
+.app-bar {
+  flex: 1;
+  border-radius: 4px;
+  background-color: var(--app-sage-soft);
+}
+
+.app-bar--active {
+  background-color: var(--app-sage);
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: #FCFCFA;
+  font-size: 8.5px;
+  font-weight: 600;
+  padding-top: 2px;
+}
+
+.app-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-history-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--app-ink);
+  padding-block: 2px;
+}
+
+.app-history-dur {
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+/* Открытая карточка разбора отчёта ведущим */
+.app-feedback-sheet {
+  width: 244px;
+  background-color: var(--app-card);
+  color: var(--app-ink);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: var(--shadow-elevated-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-sheet-date {
+  font-size: 10.5px;
+  color: var(--app-muted);
+}
+
+.app-sheet-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.app-sheet-time {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--app-muted);
+}
+
+.app-sheet-time strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.app-sheet-question {
+  background-color: var(--app-bg);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--app-ink);
+}
+
+.app-sheet-answer {
+  background-color: var(--app-sage-soft);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-sheet-answer-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--app-sage);
+}
+
+.app-sheet-answer-text {
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--app-ink);
+}
+
+.app-sheet-close {
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background-color: var(--app-bg);
+  color: var(--app-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+@media (max-width: 1180px) {
+  .app-step4-duo {
+    flex-direction: column;
+  }
+
+  .app-feedback-sheet {
+    width: 288px;
+  }
+}
